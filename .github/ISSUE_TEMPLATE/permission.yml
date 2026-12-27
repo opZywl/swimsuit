@@ -1,0 +1,25 @@
+name: Ask for permission
+description: Use Swimsuit in a way the license does not allow. / Usar o Swimsuit de um jeito que a licença não permite.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This message is public. If you prefer to talk in private, use [lucas-lima.xyz](https://lucas-lima.xyz).
+        Esta mensagem é pública. Se preferir falar em particular, use [lucas-lima.xyz](https://lucas-lima.xyz).
+  - type: textarea
+    id: use
+    attributes:
+      label: What do you want to use, and where? / O que você quer usar, e onde?
+      placeholder: The letters effect, in a free plugin for ...
+    validations:
+      required: true
+  - type: dropdown
+    id: paid
+    attributes:
+      label: Will it be sold or paid? / Vai ser vendido ou pago?
+      options:
+        - 'No / Não'
+        - 'Yes / Sim'
+    validations:
+      required: true

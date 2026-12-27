@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/opZywl/swimsuit/security/advisories/new
+    about: Security flaws are handled privately. Do not open a public issue. / Falhas de segurança são tratadas em particular. Não abra uma issue pública.
+  - name: If something doesn't work
+    url: https://github.com/opZywl/swimsuit/blob/main/README.md#if-something-doesnt-work
+    about: Python missing, packages that did not install, few letters and other common cases.
+  - name: Se algo não funcionar
+    url: https://github.com/opZywl/swimsuit/blob/main/README.pt-BR.md#se-algo-n%C3%A3o-funcionar
+    about: Falta o Python, pacotes que não instalaram, poucas letras e outros casos comuns.

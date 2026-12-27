@@ -1,0 +1,56 @@
+name: Report a bug
+description: Something does not work as it should. / Algo não funciona como deveria.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! The more details, the faster it gets fixed.
+        You can write in English or Portuguese. / Pode escrever em português.
+
+        **Do not attach videos of people who did not agree to it.** A photo of the window with the message is usually enough.
+        **Não anexe vídeos de pessoas que não autorizaram.** Uma foto da janela com a mensagem costuma bastar.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen? / Onde aconteceu?
+      options:
+        - Preparing the first time / Preparo da primeira vez
+        - Effect on my video / Efeito no meu vídeo
+        - Music and beeps / Música e bipes
+        - Examples / Exemplos
+        - TouchDesigner or Processing / TouchDesigner ou Processing
+        - Other / Outro
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened? / O que aconteceu?
+      description: Describe the problem and copy the message from the window, if there is one. / Descreva o problema e copie a mensagem da janela, se houver.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce / Como reproduzir
+      placeholder: |
+        1. .\run.cmd beach.mp4 --seconds 30
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / O que você esperava?
+  - type: input
+    id: video
+    attributes:
+      label: Your video / O seu vídeo
+      description: Format, size and length. The number of the seed shown at the end also helps. / Formato, tamanho e duração. O número da semente que aparece no fim também ajuda.
+      placeholder: MP4, 1080x1920, 12 s, seed 7
+  - type: input
+    id: system
+    attributes:
+      label: Windows and Python / Windows e Python
+      placeholder: Windows 11, Python 3.13
