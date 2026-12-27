@@ -1,0 +1,92 @@
+Swimsuit License
+All rights reserved
+
+Copyright (c) 2026 Lucas Lima (Zywl)
+https://lucas-lima.xyz
+https://github.com/opZywl/swimsuit
+
+In this license, "Swimsuit" means the project and everything in its
+repository: the source code, the TouchDesigner project, the Processing sketch,
+the videos, pictures, sounds and texts, and also its name and its banner.
+
+Swimsuit belongs to Lucas Lima (Zywl), called "the owner" here. The owner
+keeps every right that is not written below. Being able to read the code does
+not give you any other right.
+
+Anything here that belongs to someone else, such as the Space Mono font, keeps
+its own license, and this license does not change it. See
+THIRD_PARTY_NOTICES.md.
+
+
+1. What you can do
+
+   a. Download Swimsuit from the repository above and use it for free on the
+      computers you use.
+
+   b. Keep, publish and sell the videos you make with it, as long as the
+      footage and the music are yours or you have the right to use them. The
+      owner claims no right over these videos and asks for nothing in return.
+
+   c. Share the link to the repository or to the owner's sites.
+
+   d. Copy and change the code on your own computer, only for your own use or
+      to prepare a contribution to the repository above.
+
+   e. View the repository and fork it (make a copy in your GitHub account), as
+      far as the GitHub Terms of Service allow, and keep your changes in that
+      fork to send them as a pull request. This does not include publishing
+      releases, packages or sites from your fork.
+
+
+2. What you cannot do without written permission from the owner
+
+   Anything that section 1 does not allow. For example:
+
+   a. Publish, upload, send or sell Swimsuit, whole or in part, changed or not.
+
+   b. Use any part of Swimsuit in another program, plugin, template, site or
+      product, free or paid, or offer it to other people as an online service.
+
+   c. Say that Swimsuit or any part of it is yours, or remove or change the
+      notices that say who owns it.
+
+   d. Use the videos and pictures of this repository for anything other than
+      trying Swimsuit. This license also gives no right over the image of the
+      person who appears in them: that right belongs to the person.
+
+   e. Use the name or the banner of Swimsuit on something that is not
+      Swimsuit, or in a way that makes something else look official.
+
+
+3. Contributions
+
+   When you send code, art, text or any other content to the repository, you
+   confirm that you made it or have the right to send it. You stay its author,
+   and you give the owner a permanent, worldwide and free right to use, change,
+   publish and sell it as part of Swimsuit, under this license or any other.
+
+
+4. No warranty
+
+   Swimsuit is provided "as is", without any warranty. As far as the law
+   allows, the owner is not responsible for any damage or loss that comes from
+   using it. You are responsible for having the right to use the footage and
+   the music that you put in it.
+
+
+5. When these permissions end
+
+   If you break this license, your permissions end at once, and you must delete
+   your copies of Swimsuit. The videos you already made as section 1 allows are
+   not affected. The other sections stay valid.
+
+
+6. Asking for permission
+
+   Anything that is not allowed here needs written permission first. Ask the
+   owner through https://lucas-lima.xyz or by opening an issue (a public
+   message) in the repository.
+
+
+This license applies to every version of Swimsuit, including the ones
+published before this file.

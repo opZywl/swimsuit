@@ -6,6 +6,7 @@
 <a href="https://github.com/opZywl/swimsuit/actions/workflows/tests.yml"><img src="https://img.shields.io/badge/Tests-Linux%20and%20Windows-d4d4d8?style=flat-square&labelColor=110f10" alt="Tests on Linux and Windows"></a>
 <img src="https://img.shields.io/badge/Python-3.10%2B-d4d4d8?style=flat-square&labelColor=110f10" alt="Python 3.10 or newer">
 <img src="https://img.shields.io/badge/Windows-one%20click-d4d4d8?style=flat-square&labelColor=110f10" alt="Windows, one click">
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-All%20rights%20reserved-d4d4d8?style=flat-square&labelColor=110f10" alt="License: all rights reserved"></a>
 
 Leia em <a href="README.pt-BR.md">português</a>
 </div>
@@ -135,7 +136,7 @@ These are the real cuts of a 10-second result, with `--seed 3`:
 - **Beep:** a 293.68 Hz note, a D, for a tenth of a second.
 
 ## TouchDesigner and Processing
-`run.cmd` makes the whole effect without either of them. This route is for changing the original project.
+`run.cmd` makes the whole effect without either of them. This route is for changing the TouchDesigner project or the Processing sketch.
 
 1. **TouchDesigner.** Run `.\run.cmd touchdesigner`. Check that the input points to the `input.mp4` in this folder, and export as `output.mp4`, also in this folder.
 2. **Processing.** Run `.\run.cmd processing`. Inside it, install the Video library in *Sketch > Import Library > Manage Libraries* and press play. The sketch saves 500 frames in `ascii/frames` and closes by itself.
@@ -168,6 +169,15 @@ To draw the example clips again, use `.venv\Scripts\python.exe examples\make.py`
 - **It couldn't read the file as a video:** the file is damaged or isn't a video. Try opening it in Chrome.
 - **There are almost no letters:** use `--target edges`.
 - **It takes too long:** use `--size 540` or fewer `--seconds`.
+
+Still stuck, or have an idea? Open an [issue](https://github.com/opZywl/swimsuit/issues/new/choose). To change the code, see [how to contribute](CONTRIBUTING.md).
+
+## License
+Copyright © 2026 Lucas Lima (Zywl). **All rights reserved.**
+
+You can download Swimsuit, use it for free, and publish or sell the videos you make, as long as you have the right to use the footage and the music. You cannot publish, sell or reuse the project, or any part of it, without written permission. Read the full [license](LICENSE).
+
+The Space Mono font and the packages that `run.cmd` downloads keep their own licenses: see the [third-party notices](THIRD_PARTY_NOTICES.md).
 
 <p align="center">
 <sub>Made by <a href="https://lucas-lima.xyz">Lucas Lima (Zywl)</a> · <a href="https://github.com/opZywl">@opZywl</a></sub>
