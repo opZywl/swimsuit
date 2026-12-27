@@ -6,6 +6,8 @@ on:
     paths-ignore: ['**.md', 'docs/**']
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '0 12 2 * *'
   workflow_dispatch:
 
 permissions:
@@ -57,19 +59,19 @@ jobs:
 
       - name: Preparar do zero e rodar os testes
         shell: cmd
-        run: call run.cmd test < nul
+        run: call .\run.cmd test < nul
 
       - name: Fazer o efeito no vídeo de exemplo
         shell: cmd
-        run: call run.cmd --seconds 6 --seed 3 < nul
+        run: call .\run.cmd --seconds 6 --seed 3 < nul
 
       - name: Fazer os três exemplos
         shell: cmd
-        run: call run.cmd examples < nul
+        run: call .\run.cmd examples < nul
 
       - name: Juntar os renders do TouchDesigner e do Processing
         shell: cmd
-        run: call run.cmd original --seconds 6 --seed 3 < nul
+        run: call .\run.cmd original --seconds 6 --seed 3 < nul
 
       - name: Guardar os vídeos
         uses: actions/upload-artifact@v7
