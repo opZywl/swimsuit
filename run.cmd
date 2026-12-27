@@ -1,5 +1,9 @@
 @echo off
-setlocal EnableExtensions DisableDelayedExpansion
+setlocal EnableExtensions EnableDelayedExpansion
+set "SWIMSUIT_LINE=!cmdcmdline!"
+set "ALONE="
+if not "!SWIMSUIT_LINE:%~nx0=!"=="!SWIMSUIT_LINE!" set "ALONE=1"
+setlocal DisableDelayedExpansion
 chcp 65001 >nul
 title Swimsuit
 
@@ -23,11 +27,16 @@ set "CODE=%ERRORLEVEL%"
 goto end
 
 :environment
-if exist "%PY%" (
+if not exist "%PY%" goto create
+if exist "%VENV%\installed.txt" (
   "%PY%" -c "import sys" >nul 2>nul && exit /b 0
-  echo   O ambiente da pasta .venv parou de funcionar. Vou criar outro.
-  rmdir /s /q "%VENV%"
+) else (
+  "%PY%" -m pip --version >nul 2>nul && exit /b 0
 )
+echo   O ambiente da pasta .venv está incompleto. Vou criar outro.
+rmdir /s /q "%VENV%"
+
+:create
 set "SYSTEM="
 for %%P in ("py -3" "python" "python3") do if not defined SYSTEM (
   %%~P -c "import sys; sys.exit(sys.version_info < (3, 10))" >nul 2>nul && set "SYSTEM=%%~P"
@@ -62,4 +71,5 @@ exit /b 0
 :end
 echo.
 pause
+if defined ALONE exit %CODE%
 exit /b %CODE%

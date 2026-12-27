@@ -6,11 +6,13 @@ import sys
 import time
 from pathlib import Path
 
-from .media import MediaError, light_copy
+from .media import MediaError, draft_of, light_copy
 from .render import render
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
+FORMATS = (".mp4", ".mov", ".mkv")
+LONGEST = 235
 SKETCH = ROOT / "ascii"
 
 
@@ -19,6 +21,7 @@ WORDS = {
     "expected one argument": "falta o valor",
     "invalid choice": "valor inválido",
     "choose from": "use",
+    "ignored explicit argument": "não aceita o valor",
     "argument ": "opção ",
 }
 
@@ -30,7 +33,7 @@ class Formatter(argparse.RawDescriptionHelpFormatter):
 
 class Parser(argparse.ArgumentParser):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, add_help=False, formatter_class=Formatter, **kwargs)
+        super().__init__(*args, add_help=False, allow_abbrev=False, formatter_class=Formatter, **kwargs)
         self._positionals.title = "vídeo"
         self._optionals.title = "opções"
         self.add_argument("-h", "--help", action="help", help="mostra esta ajuda")
@@ -47,7 +50,7 @@ def positive(kind, message):
             value = kind(text.replace(",", "."))
         except ValueError:
             value = 0
-        if value <= 0:
+        if not 0 < value < 1_000_000:
             raise argparse.ArgumentTypeError(message)
         return value
 
@@ -69,13 +72,38 @@ def add_options(parser):
     parser.add_argument("--open", action="store_true", help="abre o resultado no Chrome")
 
 
-def free_name(stem):
-    path = RESULTS / f"{stem}.mp4"
-    number = 2
-    while path.exists():
-        path = RESULTS / f"{stem}-{number}.mp4"
+def claim(draft):
+    try:
+        if draft.exists() and time.time() - draft.stat().st_mtime > 60:
+            draft.unlink()
+        draft.touch(exist_ok=False)
+        return True
+    except (FileExistsError, PermissionError):
+        return False
+
+
+def reserve(folder, stem, suffix=".mp4"):
+    folder = Path(folder).resolve()
+    folder.mkdir(parents=True, exist_ok=True)
+    stem = stem[: max(20, LONGEST - len(str(folder)))].rstrip(" .")
+    number = 1
+    while True:
+        path = folder / f"{stem}{f'-{number}' if number > 1 else ''}{suffix}"
+        if not path.exists() and claim(draft_of(path)):
+            return path
         number += 1
-    return path
+
+
+def choose_output(asked, stem):
+    if not asked:
+        return reserve(RESULTS, stem)
+    asked = Path(asked)
+    if asked.is_dir():
+        return reserve(asked, stem)
+    suffix = asked.suffix.lower()
+    if suffix and suffix not in FORMATS:
+        raise MediaError(f"Salve com o final {', '.join(FORMATS[:-1])} ou {FORMATS[-1]}.")
+    return reserve(asked.parent, asked.stem, suffix or ".mp4")
 
 
 def clock(seconds):
@@ -117,6 +145,8 @@ def find_chrome():
 
 
 def show(address):
+    if os.environ.get("CI"):
+        return
     chrome = find_chrome()
     if chrome:
         subprocess.Popen([chrome, address], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -125,9 +155,10 @@ def show(address):
 
 
 def produce(options, stem, **sources):
-    output = Path(options.output) if options.output else free_name(stem)
     begin = time.monotonic()
+    output = result = None
     try:
+        output = choose_output(options.output, stem)
         result = render(
             output=output, seconds=options.seconds, music=options.music, side=options.size,
             seed=options.seed, progress=Progress(), **sources,
@@ -138,6 +169,9 @@ def produce(options, stem, **sources):
     except (MediaError, OSError) as error:
         print(f"\n  Erro: {error}")
         return 1
+    finally:
+        if output and not result:
+            draft_of(output).unlink(missing_ok=True)
     width, height = result.size
     path = result.path.resolve()
     print(f"\n  Pronto em {clock(time.monotonic() - begin)}: {path}")
