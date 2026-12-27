@@ -28,7 +28,7 @@ def find_letters(root=ROOT):
 
 
 def main(arguments):
-    parser = Parser(prog="run.cmd original", usage="run.cmd original [opções]", description=HELP)
+    parser = Parser(prog=".\\run.cmd original", usage=".\\run.cmd original [opções]", description=HELP)
     parser.add_argument("--base", metavar="ARQUIVO", help="render do TouchDesigner")
     parser.add_argument("--letters", metavar="ARQUIVO", help="vídeo do Processing ou a pasta com os quadros")
     add_options(parser)

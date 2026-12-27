@@ -11,13 +11,13 @@ EXAMPLES = ROOT / "examples"
 CANCELED = 130
 HELP = """Põe areia, fios e letras por cima de qualquer vídeo.
 
-  run.cmd                    faz o efeito no vídeo de exemplo
-  run.cmd meu-video.mp4      faz o efeito no seu vídeo (aceita vários)
-  run.cmd examples           faz os três exemplos: formas, título e música
-  run.cmd original           junta os renders do TouchDesigner e do Processing
-  run.cmd touchdesigner      abre o projeto do TouchDesigner
-  run.cmd processing         prepara o vídeo e abre o sketch do Processing
-  run.cmd test               roda os testes"""
+  .\\run.cmd                    faz o efeito no vídeo de exemplo
+  .\\run.cmd meu-video.mp4      faz o efeito no seu vídeo (aceita vários)
+  .\\run.cmd examples           faz os três exemplos: formas, título e música
+  .\\run.cmd original           junta os renders do TouchDesigner e do Processing
+  .\\run.cmd touchdesigner      abre o projeto do TouchDesigner
+  .\\run.cmd processing         prepara o vídeo e abre o sketch do Processing
+  .\\run.cmd test               roda os testes"""
 
 
 def test(arguments):
@@ -44,7 +44,7 @@ def examples(arguments):
 
 
 def effect_parser():
-    parser = Parser(prog="run.cmd", usage="run.cmd [vídeo] [opções]", description=HELP)
+    parser = Parser(prog=".\\run.cmd", usage=".\\run.cmd [vídeo] [opções]", description=HELP)
     parser.add_argument("videos", nargs="*", metavar="vídeo", help="um ou mais vídeos (padrão: input.mp4)")
     parser.add_argument("--target", choices=("auto", "skin", "edges"), default="auto", help="onde ficam as letras: auto, skin (pele) ou edges (contornos)")
     add_options(parser)
