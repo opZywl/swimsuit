@@ -1,0 +1,80 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.14']
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Instalar o Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      - name: Instalar os pacotes
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Rodar os testes
+        run: python -B -W error::ResourceWarning -m unittest discover -s tests -t .
+
+  windows:
+    name: run.cmd no Windows
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Instalar o Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Preparar do zero e rodar os testes
+        shell: cmd
+        run: call run.cmd test < nul
+
+      - name: Fazer o efeito no vídeo de exemplo
+        shell: cmd
+        run: call run.cmd --seconds 6 --seed 3 < nul
+
+      - name: Fazer os três exemplos
+        shell: cmd
+        run: call run.cmd examples < nul
+
+      - name: Juntar os renders do TouchDesigner e do Processing
+        shell: cmd
+        run: call run.cmd original --seconds 6 --seed 3 < nul
+
+      - name: Guardar os vídeos
+        uses: actions/upload-artifact@v7
+        with:
+          name: videos
+          path: results/*.mp4
+          if-no-files-found: error
+          retention-days: 7
