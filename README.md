@@ -1,105 +1,174 @@
 <div align="center">
+<img src="docs/assets/banner.webp" alt="The word SWIMSUIT falling apart into sand, vertical threads and small letters" width="100%">
+<h3>Sand, threads and letters over any video.</h3>
+<p>Drop a video on one file. The result opens by itself.</p>
 
-# Swimsuit
+<a href="https://github.com/opZywl/swimsuit/actions/workflows/tests.yml"><img src="https://github.com/opZywl/swimsuit/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
+<img src="https://img.shields.io/badge/Python-3.10%2B-d4d4d8?style=flat-square&labelColor=110f10" alt="Python 3.10 or newer">
+<img src="https://img.shields.io/badge/Windows-one%20click-d4d4d8?style=flat-square&labelColor=110f10" alt="Windows, one click">
 
-**Areia, fios e letras por cima de qualquer vídeo, com um clique.**
-
-<img src="docs/demo.webp" width="728" alt="À esquerda, o vídeo original de uma modelo andando. À direita, o mesmo vídeo com areia, fios e letras.">
-
-[Como usar](#como-usar) · [O efeito](#o-efeito) · [Comandos](#comandos) · [Opções](#opções) · [TouchDesigner e Processing](#touchdesigner-e-processing) · [Pastas](#pastas) · [Problemas comuns](#problemas-comuns)
-
+Leia em <a href="README.pt-BR.md">português</a>
 </div>
 
-## Como usar
+## Demo
+<p align="center">
+<img src="docs/assets/demo.webp" alt="On the left, a model walks toward the camera under striped light. On the right, the same video breaks into sand, threads and letters" width="100%">
+</p>
 
-1. Dê dois cliques em `run.cmd` para ver o efeito no vídeo de exemplo.
-2. Para usar o seu vídeo, arraste o arquivo e solte em cima do `run.cmd`.
+<p align="center"><sub>Left: the original video. Right: what the program made from it, with no editing afterwards.</sub></p>
 
-O resultado abre no Chrome e fica salvo na pasta `results`. Nenhum resultado apaga outro.
+| 1. Your video | 2. Sand and threads | 3. Letters |
+|:---:|:---:|:---:|
+| <img src="docs/assets/step-video.webp" alt="Original frame: the model looks down under striped light" width="260"> | <img src="docs/assets/step-sand.webp" alt="The same frame turned into grains, with vertical threads" width="260"> | <img src="docs/assets/step-letters.webp" alt="The same frame drawn with white letters on black" width="260"> |
 
-Na primeira vez, o `run.cmd` instala sozinho o que falta. Você só precisa ter o [Python](https://www.python.org/downloads/) 3.10 ou mais novo. Um resultado de 20 segundos leva cerca de 35 segundos em um notebook comum.
+The result stays on picture 2 most of the time. Every now and then it cuts to the letters, to the clean video, or to a moment that freezes, jumps back or shakes. Each cut has a short beep.
 
-Funciona com vídeo em pé ou deitado, vídeo de celular, GIF e foto.
+## How to use
+You need Windows and [Python 3.10 or newer](https://www.python.org/downloads/). During the Python setup, check *Add python.exe to PATH*.
 
-## O efeito
+1. Download the project (**Code > Download ZIP**) and extract it, or run `git clone https://github.com/opZywl/swimsuit.git`.
+2. Double-click `run.cmd` to see the effect on the sample video.
+3. Drag your own video and drop it on `run.cmd`.
 
-| Vídeo | Areia e fios | Letras |
-| :---: | :---: | :---: |
-| <img src="docs/video.webp" width="240" alt="Quadro do vídeo original, com a modelo de olhos baixos"> | <img src="docs/areia.webp" width="240" alt="O mesmo quadro desfeito em areia, com fios verticais"> | <img src="docs/letras.webp" width="240" alt="O mesmo quadro desenhado com letras brancas no fundo preto"> |
-| O arquivo que você escolheu | Os contornos viram grãos, a imagem escorre e fios descem do topo | Letras brancas aparecem onde há pele. Sem pele na imagem, elas seguem os contornos |
+The result opens in Chrome and stays in the `results` folder. A new result never replaces an old one.
 
-O vídeo segue na versão de areia. A cada instante sorteado, ele corta para as letras, para a imagem limpa ou para um trecho que trava, volta ou treme. Cada corte toca um bipe curto.
+<p align="center">
+<img src="docs/assets/terminal.svg" alt="The run.cmd window: 600 of 600 frames, ready in 33 seconds, saved in the results folder" width="100%">
+</p>
 
-Os cortes duram de 0,1 a 0,8 segundo, com 0,3 a 1 segundo entre eles. O sorteio muda a cada vez, e o programa mostra o número da semente no fim. Com `--seed` e esse número, o mesmo sorteio se repete.
+The first run sets everything up by itself, FFmpeg included, and takes about a minute. After that, 20 seconds of result take 30 to 50 seconds on an ordinary laptop. The window speaks Portuguese.
 
-## Comandos
+It works with vertical and horizontal videos, phone videos, GIFs and photos. A short video repeats until the end.
 
-| Comando | O que faz |
-| --- | --- |
-| `run.cmd` | Faz o efeito no vídeo de exemplo |
-| `run.cmd meu-video.mp4` | Faz o efeito no seu vídeo. Aceita vários de uma vez |
-| `run.cmd original` | Junta o render do TouchDesigner com as letras do Processing |
-| `run.cmd touchdesigner` | Abre o projeto do TouchDesigner |
-| `run.cmd processing` | Prepara o vídeo e abre o sketch do Processing |
-| `run.cmd test` | Roda os testes |
-| `run.cmd --help` | Mostra a ajuda |
+## Examples
+The `examples` folder has two clips and a beat, all drawn by code. This command makes the three examples at once:
 
-## Opções
-
-Escreva depois do nome do vídeo. Exemplo: `run.cmd praia.mp4 --seconds 30 --music musica.mp3`
-
-| Opção | O que muda | Padrão |
-| --- | --- | --- |
-| `--seconds 30` | Duração do resultado. Vídeo curto se repete até o fim | A do vídeo, com no mínimo 20 |
-| `--music musica.mp3` | Toca uma música no fundo, e o volume dela comanda a força do efeito. Para manter o som do vídeo, use o próprio vídeo aqui | Só os bipes |
-| `--size 1080` | Lado menor da imagem, em pixels. Nunca aumenta um vídeo pequeno | 720 |
-| `--seed 7` | Repete um sorteio | Sorteio novo |
-| `--target edges` | Onde ficam as letras: `skin` na pele, `edges` nos contornos | `auto` |
-| `--output pasta/nome.mp4` | Onde salvar | Pasta `results` |
-
-## TouchDesigner e Processing
-
-O `run.cmd` já faz o efeito inteiro sem nenhum dos dois. Este caminho serve para mexer no projeto original.
-
-1. **TouchDesigner.** Rode `run.cmd touchdesigner`. Confira se a entrada aponta para o `input.mp4` desta pasta e exporte como `output.mp4`, também nesta pasta.
-2. **Processing.** Rode `run.cmd processing`. Dentro dele, instale a biblioteca Video em *Sketch > Import Library > Manage Libraries* e aperte o play. O sketch salva 500 quadros em `ascii/frames` e fecha sozinho.
-3. **Junção.** Rode `run.cmd original`. Ele acha o render e os quadros mais novos, acerta o tamanho e o tempo, e coloca os cortes e os bipes.
-
-Não é preciso rodar o FFmpeg na mão nem converter tamanho. Se você ainda não exportou nada, a junção usa os renders prontos que já vêm no projeto.
-
-Para usar outro vídeo no Processing, rode `run.cmd processing meu-video.mp4`.
-
-## Pastas
-
-```text
-run.cmd              abre tudo
-swimsuit.py          comando principal
-combine.py           junção dos renders do TouchDesigner e do Processing
-glitch/              o efeito: areia, fios, letras, cortes, som e vídeo
-input.mp4            vídeo de exemplo
-swimsuit.toe         projeto do TouchDesigner
-ascii/               sketch do Processing e o vídeo de letras já pronto
-renders/             render do TouchDesigner já pronto
-tests/               testes
-results/             os seus resultados, só no seu computador
+```bat
+run.cmd examples
 ```
 
-O render completo do TouchDesigner (`output.mov`, 1,2 GB) e os quadros do Processing não vão para o GitHub, por causa do tamanho.
+### No person in the video
+Without skin in the picture, the letters follow the edges.
 
-## Problemas comuns
+<p align="center">
+<img src="docs/assets/example-shapes.webp" alt="A cube and a ball under striped light, before and after the effect" width="100%">
+</p>
 
-| O que aparece | O que fazer |
-| --- | --- |
-| Falta o Python | Instale pelo site e marque *Add python.exe to PATH* |
-| Não consegui instalar os pacotes | Confira a internet e rode de novo |
-| Não consegui ler este arquivo como vídeo | O arquivo está quebrado ou não é um vídeo. Tente abrir no Chrome |
-| As letras quase não aparecem | Use `--target edges` |
-| Está demorando | Use `--size 540` ou diminua `--seconds` |
+```bat
+run.cmd examples\shapes.mp4
+```
 
----
+### A title or a logo
+<p align="center">
+<img src="docs/assets/example-title.webp" alt="The word SWIMSUIT before and after the effect" width="100%">
+</p>
 
-<div align="center">
+```bat
+run.cmd examples\title.mp4
+```
 
-Projeto de **Lucas Lima (Zywl)** · [lucas-lima.xyz](https://lucas-lima.xyz)
+### With music
+The song plays in the background and its volume sets how strong the effect is.
 
-</div>
+| Quiet | Medium | Loud |
+|:---:|:---:|:---:|
+| <img src="docs/assets/strength-quiet.webp" alt="Cube and ball with a light grain" width="260"> | <img src="docs/assets/strength-medium.webp" alt="Cube and ball with the ball starting to melt" width="260"> | <img src="docs/assets/strength-loud.webp" alt="Cube and ball melting under many threads" width="260"> |
+
+```bat
+run.cmd examples\shapes.mp4 --music examples\beat.mp3
+```
+
+### Letters on the skin or on the edges
+| Your video | `--target skin` | `--target edges` |
+|:---:|:---:|:---:|
+| <img src="docs/assets/letters-video.webp" alt="Original frame of the model" width="260"> | <img src="docs/assets/letters-skin.webp" alt="Letters only on the face, neck and arms" width="260"> | <img src="docs/assets/letters-edges.webp" alt="Letters on the outline of the body and on the stripes of light" width="260"> |
+
+If you don't choose, the program looks for skin first and uses the edges when there is none.
+
+## Options
+Write them after the name of the video: `run.cmd beach.mp4 --seconds 30 --music song.mp3`
+
+| Option | What it changes | Default |
+|:--|:--|:--|
+| `--seconds 30` | Length of the result | Same as the video, at least 20 |
+| `--music song.mp3` | Background song, which also sets the strength. To keep the sound of your video, use the video itself here | Beeps only |
+| `--size 1080` | Shorter side of the picture, in pixels. Small videos are never enlarged | `720` |
+| `--target edges` | Where the letters go: `skin` or `edges` | `auto` |
+| `--seed 7` | Repeats a result. The number appears at the end of each run | A new draw |
+| `--output folder/name.mp4` | Where to save | `results` folder |
+
+| Command | What it does |
+|:--|:--|
+| `run.cmd` | Effect on the sample video |
+| `run.cmd a.mp4 b.mp4` | Effect on one or more videos |
+| `run.cmd examples` | Makes the three examples |
+| `run.cmd original` | Joins the TouchDesigner render with the Processing letters |
+| `run.cmd touchdesigner` | Opens the TouchDesigner project |
+| `run.cmd processing` | Prepares the video and opens the Processing sketch |
+| `run.cmd test` | Runs the tests |
+| `run.cmd --help` | Shows the help |
+
+## How it works
+```mermaid
+flowchart LR
+  A[Your video] --> B[Sand, melt<br>and threads]
+  A --> C[Letters]
+  A --> D[Clean, freeze,<br>jump and shake]
+  M[Music, optional] -- volume --> B
+  B --> E[Random cuts]
+  C --> E
+  D --> E
+  E -- one beep per cut --> F[Video in results]
+```
+
+These are the real cuts of a 10-second result, with `--seed 3`:
+
+<p align="center">
+<img src="docs/assets/timeline.en.svg" alt="Timeline of 10 seconds: which picture is on screen at each moment, with one beep at each cut" width="100%">
+</p>
+
+- **Sand:** every pixel is swapped with a random neighbor. Flat areas stay the same, so the grain shows up on the outlines. Stronger patches drift around the picture.
+- **Melt:** narrow columns slide down by different amounts, which makes the picture drip.
+- **Threads:** gray lines grow from the top, 20 pixels apart, and go back up.
+- **Letters:** the picture becomes a grid, and each square with a skin tone gets a random character. With less than 2% of skin, the squares on the edges are used.
+- **Cuts:** they last from 0.1 to 0.8 seconds, with 0.3 to 1 second between them. Almost half of them show letters.
+- **Beep:** a 293.68 Hz note, a D, for a tenth of a second.
+
+## TouchDesigner and Processing
+`run.cmd` makes the whole effect without either of them. This route is for changing the original project.
+
+1. **TouchDesigner.** Run `run.cmd touchdesigner`. Check that the input points to the `input.mp4` in this folder, and export as `output.mp4`, also in this folder.
+2. **Processing.** Run `run.cmd processing`. Inside it, install the Video library in *Sketch > Import Library > Manage Libraries* and press play. The sketch saves 500 frames in `ascii/frames` and closes by itself.
+3. **Join.** Run `run.cmd original`. It finds the newest render and the newest frames, matches size and time, and adds the cuts and beeps.
+
+There is no FFmpeg command to type and nothing to resize. If you haven't exported anything yet, it uses the renders that come with the project. For another video in Processing, run `run.cmd processing my-video.mp4`.
+
+## Development
+```text
+run.cmd           sets up and opens everything
+swimsuit.py       main command
+combine.py        joins the TouchDesigner and Processing renders
+glitch/           the effect: sand, threads, letters, cuts, sound and video
+input.mp4         sample video
+swimsuit.toe      TouchDesigner project
+ascii/            Processing sketch and its finished video
+renders/          finished TouchDesigner render
+examples/         example clips, the beat and the script that draws them
+tests/            tests
+results/          your results, only on your computer
+```
+
+Every code change runs [this workflow](.github/workflows/tests.yml): the tests on Linux, with the oldest and the newest supported Python, and the full `run.cmd` on a clean Windows. The videos made there stay attached to the run for 7 days.
+
+To draw the example clips again, use `.venv\Scripts\python.exe examples\make.py`.
+
+## If something doesn't work
+- **It says Python is missing** (*Falta o Python*)**:** install it again and check *Add python.exe to PATH*.
+- **It couldn't install the packages:** check the internet connection and run it again.
+- **It couldn't read the file as a video:** the file is damaged or isn't a video. Try opening it in Chrome.
+- **There are almost no letters:** use `--target edges`.
+- **It takes too long:** use `--size 540` or fewer `--seconds`.
+
+<p align="center">
+<sub>Made by <a href="https://lucas-lima.xyz">Lucas Lima (Zywl)</a> · <a href="https://github.com/opZywl">@opZywl</a></sub>
+</p>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 318" role="img" aria-label="run.cmd: 100%, pronto em 33 s"><title>run.cmd</title>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:17px;white-space:pre}.c{animation:c 1.1s steps(1) infinite}@keyframes c{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.c{animation:none}}</style>
+<rect x=".5" y=".5" width="999" height="317" rx="12" fill="#110f10" stroke="#27272a"/><rect x="4.5" y="4.5" width="991" height="309" rx="9" fill="none" stroke="#1f1f22"/>
+<text x="30" y="44" fill="#ffffff" xml:space="preserve">C:\swimsuit&gt; run.cmd</text>
+<text x="30" y="92" fill="#ffffff" xml:space="preserve">  SWIMSUIT</text>
+<text x="30" y="116" fill="#a1a1aa" xml:space="preserve">  Areia, fios e letras por cima de qualquer vídeo.</text>
+<text x="30" y="164" fill="#d4d4d8" xml:space="preserve">  Vídeo: input.mp4</text>
+<text x="30" y="188" fill="#d4d4d8" xml:space="preserve">  100%   quadro 600 de 600   faltam 0 s</text>
+<text x="30" y="236" fill="#ffffff" xml:space="preserve">  Pronto em 33 s: C:\swimsuit\results\input-glitch.mp4</text>
+<text x="30" y="260" fill="#a1a1aa" xml:space="preserve">  720x1366, 20.0 s, 19 cortes, semente 3</text>
+<rect class="c" x="30" y="270" width="10" height="18" fill="#d4d4d8"/><text x="970" y="298" text-anchor="end" fill="#a1a1aa" style="font-size:13px">lucas-lima.xyz</text></svg>
