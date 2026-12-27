@@ -18,40 +18,38 @@ float timestampA = -1;
 float timestampB = -1;
 int bounceFrameSpacing = 2;
 
-int maxFrames = 20 * 25; // 20 seconds at 25 fps
+int maxFrames = 20 * 25;
 int frameCounter = 0;
 
-boolean needsRotation = false;  // Detect if video needs rotation
+boolean needsRotation = false;
 
 void setup() {
-  size(540, 960, P2D);
+  size(540, 960);
 
   recentTimestamps = new float[bufferSize];
   for (int i = 0; i < bufferSize; i++) {
     recentTimestamps[i] = -1;
   }
 
+  if (!new File(dataPath("input.mp4")).isFile()) {
+    println("Não achei o vídeo: " + dataPath("input.mp4"));
+    exit();
+    return;
+  }
   video = new Movie(this, "input.mp4");
   video.loop();
   video.volume(0);
 
-  textFont(createFont("Courier", 28));
+  textFont(createFont("Courier New Bold", 28));
   textAlign(CENTER, CENTER);
-  frameRate(25);  // Set sketch to 25 fps
-  colorMode(HSB, 360, 100, 100); // Use hue/saturation/brightness detection
+  frameRate(25);
+  colorMode(HSB, 360, 100, 100);
 }
 
 void movieEvent(Movie m) {
   m.read();
 
-  // Once video frame available, check orientation
-  if (!needsRotation && video.width < video.height) {
-    // Video is portrait (normal), no rotation needed
-    needsRotation = false;
-  } else if (!needsRotation && video.width > video.height) {
-    // Video is landscape, so rotate to show upright in portrait canvas
-    needsRotation = true;
-  }
+  needsRotation = video.width > video.height;
 
   for (int i = recentTimestamps.length - 1; i > 0; i--) {
     recentTimestamps[i] = recentTimestamps[i - 1];
@@ -62,6 +60,11 @@ void movieEvent(Movie m) {
 }
 
 void draw() {
+  if (video == null || lastFrame == null) {
+    background(0);
+    return;
+  }
+
   if (video.time() >= video.duration() - 0.05) {
     video.jump(0);
   }
@@ -120,13 +123,13 @@ void draw() {
     drawVideoConditionalRotation(video);
   }
 
-  // Save frame image files for 20 seconds of video at 25 fps
   if (frameCounter < maxFrames) {
     saveFrame("frames/frame-####.png");
     frameCounter++;
   } else if (frameCounter == maxFrames) {
-    println("Finished saving frames!");
-    noLoop();
+    println("Pronto: " + maxFrames + " quadros salvos em " + sketchPath("frames"));
+    frameCounter++;
+    exit();
   }
 }
 
@@ -139,7 +142,7 @@ void drawVideoConditionalRotation(PImage img) {
   float w, h;
 
   if (needsRotation) {
-    rotate(HALF_PI); // rotate 90 degrees if needed
+    rotate(HALF_PI);
     scaleFactor = (float) width / img.height;
     w = img.width * scaleFactor;
     h = img.height * scaleFactor;
@@ -159,7 +162,7 @@ void applySwimsuitAscii(PImage frame) {
   textAlign(CENTER, CENTER);
   fill(255);
 
-  int spacing = 33;
+  int spacing = max(1, round(min(frame.width, frame.height) / 65.0));
 
   for (int y = 0; y < frame.height; y += spacing) {
     for (int x = 0; x < frame.width; x += spacing) {
@@ -171,11 +174,7 @@ void applySwimsuitAscii(PImage frame) {
       float s = saturation(c);
       float b = brightness(c);
 
-      // Rough skin tone detection:
-      boolean isSkin = 
-        (h > 15 && h < 50)  // hue in skin tone range
-        && (s > 20 && s < 70)  // moderate saturation
-        && (b > 20 && b < 65); // darker brightness (not too dark or light)
+      boolean isSkin = h > 15 && h < 50 && s > 20 && s < 70 && b > 20 && b < 65;
 
       if (isSkin) {
         char ch = char(int(random(33, 126)));
