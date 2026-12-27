@@ -10,7 +10,7 @@ from tests.clips import skin_frame
 class PictureTest(unittest.TestCase):
     def test_displacement_moves_the_picture(self):
         frame = skin_frame(180, 320)
-        moved = Displacement((180, 320), 30, np.random.default_rng(1))(frame, 0.8)
+        moved = Displacement((180, 320), 30, np.random.default_rng(1))(frame, np.float64(0.8))
         self.assertEqual(moved.shape, frame.shape)
         self.assertEqual(moved.dtype, np.uint8)
         self.assertGreater(np.abs(moved.astype(int) - frame).mean(), 1)
