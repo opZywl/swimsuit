@@ -3,7 +3,7 @@
 <h3>Areia, fios e letras por cima de qualquer vídeo.</h3>
 <p>Solte um vídeo em cima de um arquivo. O resultado abre sozinho.</p>
 
-<a href="https://github.com/opZywl/swimsuit/actions/workflows/tests.yml"><img src="https://github.com/opZywl/swimsuit/actions/workflows/tests.yml/badge.svg?branch=main" alt="Testes"></a>
+<a href="https://github.com/opZywl/swimsuit/actions/workflows/tests.yml"><img src="https://img.shields.io/badge/Testes-Linux%20e%20Windows-d4d4d8?style=flat-square&labelColor=110f10" alt="Testes no Linux e no Windows"></a>
 <img src="https://img.shields.io/badge/Python-3.10%2B-d4d4d8?style=flat-square&labelColor=110f10" alt="Python 3.10 ou mais novo">
 <img src="https://img.shields.io/badge/Windows-um%20clique-d4d4d8?style=flat-square&labelColor=110f10" alt="Windows, um clique">
 
@@ -41,10 +41,10 @@ A primeira vez prepara tudo sozinha, até o FFmpeg, e leva cerca de um minuto. D
 Funciona com vídeo em pé ou deitado, vídeo de celular, GIF e foto. Vídeo curto se repete até o fim.
 
 ## Exemplos
-A pasta `examples` tem dois clipes e uma batida, todos desenhados por código. Este comando faz os três exemplos de uma vez:
+A pasta `examples` tem dois clipes e uma batida, todos desenhados por código. Para digitar os comandos abaixo, clique com o botão direito dentro da pasta do projeto e escolha *Abrir no Terminal*. Este faz os três exemplos de uma vez:
 
 ```bat
-run.cmd examples
+.\run.cmd examples
 ```
 
 ### Vídeo sem pessoa
@@ -55,7 +55,7 @@ Sem pele na imagem, as letras seguem os contornos.
 </p>
 
 ```bat
-run.cmd examples\shapes.mp4
+.\run.cmd examples\shapes.mp4
 ```
 
 ### Um título ou um logo
@@ -64,7 +64,7 @@ run.cmd examples\shapes.mp4
 </p>
 
 ```bat
-run.cmd examples\title.mp4
+.\run.cmd examples\title.mp4
 ```
 
 ### Com música
@@ -75,7 +75,7 @@ A música toca no fundo, e o volume dela decide a força do efeito.
 | <img src="docs/assets/strength-quiet.webp" alt="Cubo e bola com pouca areia" width="260"> | <img src="docs/assets/strength-medium.webp" alt="Cubo e bola, com a bola começando a escorrer" width="260"> | <img src="docs/assets/strength-loud.webp" alt="Cubo e bola escorrendo atrás de muitos fios" width="260"> |
 
 ```bat
-run.cmd examples\shapes.mp4 --music examples\beat.mp3
+.\run.cmd examples\shapes.mp4 --music examples\beat.mp3
 ```
 
 ### Letras na pele ou nos contornos
@@ -86,7 +86,7 @@ run.cmd examples\shapes.mp4 --music examples\beat.mp3
 Se você não escolher, o programa procura pele primeiro e usa os contornos quando não acha.
 
 ## Opções
-Escreva depois do nome do vídeo: `run.cmd praia.mp4 --seconds 30 --music musica.mp3`
+Escreva depois do nome do vídeo: `.\run.cmd praia.mp4 --seconds 30 --music musica.mp3`
 
 | Opção | O que muda | Padrão |
 |:--|:--|:--|
@@ -99,14 +99,14 @@ Escreva depois do nome do vídeo: `run.cmd praia.mp4 --seconds 30 --music musica
 
 | Comando | O que faz |
 |:--|:--|
-| `run.cmd` | Efeito no vídeo de exemplo |
-| `run.cmd a.mp4 b.mp4` | Efeito em um ou mais vídeos |
-| `run.cmd examples` | Faz os três exemplos |
-| `run.cmd original` | Junta o render do TouchDesigner com as letras do Processing |
-| `run.cmd touchdesigner` | Abre o projeto do TouchDesigner |
-| `run.cmd processing` | Prepara o vídeo e abre o sketch do Processing |
-| `run.cmd test` | Roda os testes |
-| `run.cmd --help` | Mostra a ajuda |
+| `.\run.cmd` | Efeito no vídeo de exemplo |
+| `.\run.cmd a.mp4 b.mp4` | Efeito em um ou mais vídeos |
+| `.\run.cmd examples` | Faz os três exemplos |
+| `.\run.cmd original` | Junta o render do TouchDesigner com as letras do Processing |
+| `.\run.cmd touchdesigner` | Abre o projeto do TouchDesigner |
+| `.\run.cmd processing` | Prepara o vídeo e abre o sketch do Processing |
+| `.\run.cmd test` | Roda os testes |
+| `.\run.cmd --help` | Mostra a ajuda |
 
 ## Como funciona
 ```mermaid
@@ -137,11 +137,11 @@ Estes são os cortes reais de um resultado de 10 segundos, com `--seed 3`:
 ## TouchDesigner e Processing
 O `run.cmd` faz o efeito inteiro sem nenhum dos dois. Este caminho serve para mexer no projeto original.
 
-1. **TouchDesigner.** Rode `run.cmd touchdesigner`. Confira se a entrada aponta para o `input.mp4` desta pasta e exporte como `output.mp4`, também nesta pasta.
-2. **Processing.** Rode `run.cmd processing`. Dentro dele, instale a biblioteca Video em *Sketch > Import Library > Manage Libraries* e aperte o play. O sketch salva 500 quadros em `ascii/frames` e fecha sozinho.
-3. **Junção.** Rode `run.cmd original`. Ele acha o render e os quadros mais novos, acerta o tamanho e o tempo, e coloca os cortes e os bipes.
+1. **TouchDesigner.** Rode `.\run.cmd touchdesigner`. Confira se a entrada aponta para o `input.mp4` desta pasta e exporte como `output.mp4`, também nesta pasta.
+2. **Processing.** Rode `.\run.cmd processing`. Dentro dele, instale a biblioteca Video em *Sketch > Import Library > Manage Libraries* e aperte o play. O sketch salva 500 quadros em `ascii/frames` e fecha sozinho.
+3. **Junção.** Rode `.\run.cmd original`. Ele acha o render e os quadros mais novos, acerta o tamanho e o tempo, e coloca os cortes e os bipes.
 
-Não há comando do FFmpeg para digitar nem tamanho para converter. Se você ainda não exportou nada, ele usa os renders que já vêm no projeto. Para outro vídeo no Processing, rode `run.cmd processing meu-video.mp4`.
+Não há comando do FFmpeg para digitar nem tamanho para converter. Se você ainda não exportou nada, ele usa os renders que já vêm no projeto. Para outro vídeo no Processing, rode `.\run.cmd processing meu-video.mp4`.
 
 ## Desenvolvimento
 ```text
@@ -158,7 +158,7 @@ tests/            testes
 results/          os seus resultados, só no seu computador
 ```
 
-Cada mudança no código roda [este workflow](.github/workflows/tests.yml): os testes no Linux, com o Python mais antigo e o mais novo aceitos, e o `run.cmd` inteiro em um Windows limpo. Os vídeos feitos lá ficam anexados por 7 dias.
+Cada mudança no código roda [este workflow](.github/workflows/tests.yml), que também roda sozinho no dia 2 de cada mês: os testes no Linux, com o Python mais antigo e o mais novo aceitos, e o `run.cmd` inteiro em um Windows limpo. Os vídeos feitos lá ficam anexados por 7 dias.
 
 Para desenhar os clipes de exemplo de novo, use `.venv\Scripts\python.exe examples\make.py`.
 
