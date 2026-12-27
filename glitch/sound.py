@@ -18,7 +18,7 @@ def beep(seconds=0.1, gain_db=-10, fade_in=0.005, fade_out=0.02):
 def load_music(path, seconds):
     command = [
         ffmpeg(), "-v", "error", "-nostdin", "-stream_loop", "-1", "-i", str(path), "-vn",
-        "-t", f"{seconds:.3f}", "-ac", "1", "-ar", str(RATE), "-f", "f32le", "-",
+        "-af", f"aresample={RATE},asetpts=N/SR/TB,atrim=end={seconds:.3f}", "-ac", "1", "-f", "f32le", "-",
     ]
     result = subprocess.run(command, capture_output=True)
     music = np.frombuffer(result.stdout, np.float32)
@@ -28,11 +28,11 @@ def load_music(path, seconds):
 
 
 def build_track(cuts, seconds, music=None, minimum_gap=0.15):
-    track = np.zeros(round(seconds * RATE), np.float64)
+    track = np.zeros(round(seconds * RATE), np.float32)
     if music is not None:
         size = min(len(track), len(music))
         track[:size] += music[:size]
-    sound = beep()
+    sound = beep().astype(np.float32)
     last = -1.0
     for cut in cuts:
         if cut.start - last < minimum_gap:
@@ -41,7 +41,7 @@ def build_track(cuts, seconds, music=None, minimum_gap=0.15):
         start = round(cut.start * RATE)
         piece = sound[: len(track) - start]
         track[start : start + len(piece)] += piece
-    return np.clip(track, -1, 1)
+    return np.clip(track, -1, 1, out=track)
 
 
 def save_track(path, track):
@@ -49,7 +49,8 @@ def save_track(path, track):
         output.setnchannels(1)
         output.setsampwidth(2)
         output.setframerate(RATE)
-        output.writeframes((track * 32767).astype("<i2").tobytes())
+        for start in range(0, len(track), RATE * 10):
+            output.writeframes((track[start : start + RATE * 10] * 32767).astype("<i2").tobytes())
 
 
 def energy(music, seconds, fps):

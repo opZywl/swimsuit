@@ -53,6 +53,7 @@ def render(video, output, seconds=None, music=None, base=None, letters=None, tar
     count = round(seconds * fps)
     if count < 1:
         raise MediaError("A duração precisa ser maior que zero.")
+    seconds = count / fps
     seed = int(np.random.default_rng().integers(1_000_000)) if seed is None else seed
     rng = np.random.default_rng(seed)
     reach = round(fps * 0.6)
@@ -63,7 +64,6 @@ def render(video, output, seconds=None, music=None, base=None, letters=None, tar
     levels = energy(song, seconds, fps) if song is not None else pulse(count, fps, rng)
 
     def opened(path):
-        probe(path)
         return follow(read_frames(path, size, fps, seconds + 1), path)
 
     clean = None if base and letters else opened(video)
@@ -104,4 +104,4 @@ def render(video, output, seconds=None, music=None, base=None, letters=None, tar
             for source in (clean, ready, extra):
                 if source is not None:
                     source.close()
-    return Result(Path(output), size, count / fps, len(cuts), seed)
+    return Result(Path(output), size, seconds, len(cuts), seed)

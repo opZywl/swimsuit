@@ -119,6 +119,7 @@ class Displacement:
         return x, y
 
     def __call__(self, frame, energy):
+        energy = float(energy)
         source = cv2.medianBlur(frame, 5)
         moved = cv2.remap(source, *self.maps(energy), cv2.INTER_NEAREST, borderMode=cv2.BORDER_REFLECT_101)
         self.threads.step(self.seconds, energy)
